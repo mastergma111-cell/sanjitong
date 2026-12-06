@@ -132,15 +132,24 @@ section{padding-block:90px}.head{gap:15px;margin-bottom:35px}.eyebrow{font-size:
 .product-link:focus-visible{outline:3px solid var(--sea);outline-offset:4px}
 .today .gal a.photo-frame{display:block}
 .card .inquiry-label{color:var(--sea);font-weight:700}
-.reviews{border-top:1px solid var(--line)}
-.reviews .head{margin-bottom:24px}
-.reviews-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;list-style:none;margin:0;padding:0}
-.review-card{background:#f8faf8;border:1px solid var(--line);border-radius:3px;padding:20px}
-.review-meta{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 12px;font-size:13px;color:var(--sea)}
-.review-card p{margin:8px 0 0;font-size:15px;line-height:1.7}
-.reviews .btn{margin-top:22px;border-radius:3px;font-size:13px}
-@media(max-width:760px){.reviews-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:540px){.reviews-list{grid-template-columns:1fr}}
+.reviews{border-top:1px solid var(--line);background:#fafaf7}
+.reviews .head{margin-bottom:26px}
+.reviews-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;list-style:none;margin:0;padding:0}
+.review-card{min-width:0;display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:10px;padding:18px}
+.review-meta{display:flex;justify-content:space-between;gap:8px;font-size:14px;color:var(--sea)}
+.review-card p{margin:10px 0 15px;font-size:15px;line-height:1.7}
+.review-photos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin-bottom:16px}
+.review-photo{display:block;padding:0;border:0;border-radius:5px;overflow:hidden;cursor:zoom-in;background:var(--mist)}
+.review-photo img{width:100%;aspect-ratio:1;object-fit:cover}
+.review-photo:focus-visible,.review-dialog button:focus-visible{outline:3px solid var(--sea);outline-offset:2px}
+.reviews .btn{margin-top:auto;align-self:flex-start;border-radius:6px;font-size:13px;min-height:44px}
+.review-dialog{box-sizing:border-box;width:min(94vw,760px);border:0;border-radius:10px;padding:12px;color:var(--ink)}
+.review-dialog::backdrop{background:#10283ad9}
+.review-dialog img{max-height:68vh;width:auto;max-width:100%;margin:auto;object-fit:contain}
+.review-controls{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px;padding-top:10px}
+.review-controls button{font:inherit;cursor:pointer;border:1px solid var(--line);background:#fff;border-radius:5px;padding:4px 10px;min-height:40px}
+@media(max-width:820px){.reviews-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.reviews-list{grid-template-columns:1fr}.review-photos{max-width:340px}}
 </style>
 </head><body>
 
@@ -183,34 +192,67 @@ section{padding-block:90px}.head{gap:15px;margin-bottom:35px}.eyebrow{font-size:
 </div></section>
 
 <section class="reviews" id="reviews" aria-labelledby="reviews-title"><div class="in">
-  <div class="head">
-    <h2 id="reviews-title">당근 구매 후기</h2>
-    <p class="lead">당근 산지통 비즈프로필 기준 평점 5.0 / 5 · 공개 후기 5건 · 최신순 요약</p>
-  </div>
+  <div class="head"><h2 id="reviews-title">사진 구매 후기</h2></div>
   <ol class="reviews-list" role="list">
     <li class="review-card">
-      <div class="review-meta"><strong>손질 바다장어 1kg</strong><span aria-label="별점 5점 만점에 5점">★ 5.0</span></div>
-      <p>손질 바다장어에 만족했다는 짧은 후기를 남겼어요.</p>
+      <div class="review-meta"><strong>통영 생굴 · 5kg 구매</strong><span aria-label="당근 구매 후기, 별점 5점">당근 · ★ 5.0</span></div>
+      <p>알이 엄지손가락보다 크고 신선했어요. 생으로 먹어도 비리지 않고 가격도 만족스러웠어요.</p>
+      <div class="review-photos"><button class="review-photo" type="button" aria-label="생굴 후기 1 사진 1 확대"><img loading="lazy" referrerpolicy="no-referrer" src="https://img.kr.gcp-karroter.net/BUSINESS_REVIEW/etc/202611/f41baef9-428b-4d95-9a8e-82272af80bbb.webp?service=business-review" alt="생굴 후기 1 사진 1"></button><button class="review-photo" type="button" aria-label="생굴 후기 1 사진 2 확대"><img loading="lazy" referrerpolicy="no-referrer" src="https://img.kr.gcp-karroter.net/BUSINESS_REVIEW/etc/202611/5dd008eb-fcc2-4592-b8a1-20c66b6b773a.webp?service=business-review" alt="생굴 후기 1 사진 2"></button><button class="review-photo" type="button" aria-label="생굴 후기 1 사진 3 확대"><img loading="lazy" referrerpolicy="no-referrer" src="https://img.kr.gcp-karroter.net/BUSINESS_REVIEW/etc/202611/928d271d-1d97-4d19-a70a-61d09480b589.webp?service=business-review" alt="생굴 후기 1 사진 3"></button></div>
+      <a class="btn dark" href="https://sanjitong.cafe24.com/product/detail.html?product_no=16">생굴 구매하기</a>
     </li>
     <li class="review-card">
-      <div class="review-meta"><strong>손질 바다장어 5kg</strong><span aria-label="별점 5점 만점에 5점">★ 5.0</span></div>
-      <p>장어를 맛있게 먹었고 다음에도 다시 주문하고 싶다고 했어요.</p>
+      <div class="review-meta"><strong>통영 생굴</strong><span aria-label="당근 구매 후기, 별점 5점">당근 · ★ 5.0</span></div>
+      <p>굴이 싱싱하고 알이 좋았어요. 굴무침으로 만들어 맛있게 먹었어요.</p>
+      <div class="review-photos"><button class="review-photo" type="button" aria-label="생굴 후기 2 사진 1 확대"><img loading="lazy" referrerpolicy="no-referrer" src="https://img.kr.gcp-karroter.net/BUSINESS_REVIEW/etc/202611/dd409be1-9850-43a1-aa2b-7795adb7b1da.webp?service=business-review" alt="생굴 후기 2 사진 1"></button><button class="review-photo" type="button" aria-label="생굴 후기 2 사진 2 확대"><img loading="lazy" referrerpolicy="no-referrer" src="https://img.kr.gcp-karroter.net/BUSINESS_REVIEW/etc/202611/ae5f7ba8-dd6f-4a6d-b9ff-3954f2c0c73a.webp?service=business-review" alt="생굴 후기 2 사진 2"></button></div>
+      <a class="btn dark" href="https://sanjitong.cafe24.com/product/detail.html?product_no=16">생굴 구매하기</a>
     </li>
     <li class="review-card">
-      <div class="review-meta"><strong>통영 생굴 5kg 구매</strong><span aria-label="별점 5점 만점에 5점">★ 5.0</span></div>
-      <p>알이 엄지손가락보다 크고 신선했으며, 생으로 먹어도 비린 맛이 없고 가격도 만족스러웠다고 했어요.</p>
-    </li>
-    <li class="review-card">
-      <div class="review-meta"><strong>통영 생굴</strong><span aria-label="별점 5점 만점에 5점">★ 5.0</span></div>
-      <p>굴이 신선하고 알이 좋았으며, 굴무침으로 만들어 맛있게 먹었다고 했어요.</p>
-    </li>
-    <li class="review-card">
-      <div class="review-meta"><strong>통영 생굴</strong><span aria-label="별점 5점 만점에 5점">★ 5.0</span></div>
-      <p>굴을 전으로 부쳐 맛있게 먹었다고 했어요.</p>
+      <div class="review-meta"><strong>통영 생굴</strong><span aria-label="당근 구매 후기, 별점 5점">당근 · ★ 5.0</span></div>
+      <p>굴전을 부쳐 맛있게 먹었어요.</p>
+      <div class="review-photos"><button class="review-photo" type="button" aria-label="생굴 후기 3 사진 1 확대"><img loading="lazy" referrerpolicy="no-referrer" src="https://img.kr.gcp-karroter.net/BUSINESS_REVIEW/etc/202611/17951740233658ae53a8da6d2a8fd9b4c60b4866fe491c1e2ea9563b562479c1e30ed8413a8260.webp?service=business-review" alt="생굴 후기 3 사진 1"></button></div>
+      <a class="btn dark" href="https://sanjitong.cafe24.com/product/detail.html?product_no=16">생굴 구매하기</a>
     </li>
   </ol>
-  <a class="btn dark" href="https://www.daangn.com/kr/local-profile/18p7nt7ohqv2/">당근에서 후기 원문 보기</a>
+  <dialog class="review-dialog" id="review-viewer" aria-label="구매 후기 사진 확대">
+    <img alt="" referrerpolicy="no-referrer">
+    <div class="review-controls">
+      <button type="button" data-step="-1">이전 사진</button><span aria-live="polite"></span><button type="button" data-step="1">다음 사진</button>
+      <form method="dialog"><button autofocus>닫기</button></form>
+    </div>
+  </dialog>
 </div></section>
+<script>
+(() => {
+  const section = document.querySelector('#reviews');
+  const dialog = section.querySelector('dialog');
+  const large = dialog.querySelector('img');
+  const position = dialog.querySelector('[aria-live]');
+  const arrows = [...dialog.querySelectorAll('[data-step]')];
+  let pictures = [], current = 0, opener;
+  function show(index) {
+    current = (index + pictures.length) % pictures.length;
+    large.src = pictures[current].src;
+    large.alt = pictures[current].alt;
+    position.textContent = (current + 1) + ' / ' + pictures.length;
+    arrows.forEach(button => { button.disabled = pictures.length < 2; });
+  }
+  section.addEventListener('click', event => {
+    const button = event.target.closest('.review-photo');
+    if (!button) return;
+    opener = button;
+    pictures = [...button.closest('.review-photos').querySelectorAll('img')];
+    show(pictures.indexOf(button.querySelector('img')));
+    dialog.showModal();
+  });
+  arrows.forEach(button => button.addEventListener('click', () => show(current + Number(button.dataset.step))));
+  dialog.addEventListener('keydown', event => {
+    if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+    event.preventDefault();
+    show(current + (event.key === 'ArrowRight' ? 1 : -1));
+  });
+  dialog.addEventListener('close', () => opener?.focus());
+})();
+</script>
 
 <!--TODAY:START-->
 <section class="today" id="today"><div class="in">
