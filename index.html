@@ -266,7 +266,7 @@ section{padding-block:90px}.head{gap:15px;margin-bottom:35px}.eyebrow{font-size:
 })();
 </script>
 <script>
-/* 구매후기 자동 연결: 공개 시트(산지통_구매후기)에서 '홈페이지 게시=예' 행을 읽어 카드로 그림. 실패 시 위 고정 카드 유지 */
+/* 구매후기 자동 연결: 집 PC가 매일 만드는 /reviews.csv(없으면 공개 시트 산지통_구매후기)에서 '홈페이지 게시=예' 행을 읽어 카드로 그림. 실패 시 위 고정 카드 유지 */
 (() => {
   const SHEET = 'https://docs.google.com/spreadsheets/d/1v2GbFYPBpgZvzk8N7HLH2DmUz5sBvR6rPDVUjg0Ji6o/gviz/tq?tqx=out:csv&gid=212928976';
   const list = document.querySelector('#reviews .reviews-list');
@@ -286,7 +286,7 @@ section{padding-block:90px}.head{gap:15px;margin-bottom:35px}.eyebrow{font-size:
   }
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const safeUrl = u => /^https:\/\//.test(u) ? u : '';
-  fetch(SHEET, { cache: 'no-store' }).then(r => r.ok ? r.text() : Promise.reject()).then(text => {
+  fetch('/reviews.csv', { cache: 'no-store' }).then(r => r.ok ? r.text() : Promise.reject()).catch(() => fetch(SHEET, { cache: 'no-store' }).then(r => r.ok ? r.text() : Promise.reject())).then(text => {
     const rows = parse(text); const head = rows.shift() || [];
     const col = name => head.indexOf(name);
     const items = rows.filter(r => (r[col('홈페이지 게시')] || '').trim() === '예' && (r[col('내용')] || '').trim())
