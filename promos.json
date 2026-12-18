@@ -1,0 +1,7 @@
+{
+  "_설명": "쇼핑몰(카페24) 대문 이벤트 배너. until 날짜가 지나면 자동으로 숨김. 마감일은 화면에 쓰지 않음(대표님 규칙). Claude가 관리.",
+  "items": [
+    {"title": "통영 깐 생굴 1kg 13,000원부터", "sub": "무료배송 · 평일 오후 4시 전 주문 당일 출고 · 산지 시세에 따라 조기 종료될 수 있어요", "href": "/product/detail.html?product_no=16", "img": "https://sanjitong.com/thumb-oyster_760x760.jpg", "from": "2026-12-18", "until": "2027-01-31"},
+    {"title": "손질 바다장어 · 장어소스 동봉", "sub": "통영 산지 손질 장어 무료배송 · 연말 보양식", "href": "/product/detail.html?product_no=15", "img": "https://sanjitong.com/thumb-eel_760x760.jpg", "from": "2026-12-18", "until": "2027-01-31"}
+  ]
+}
