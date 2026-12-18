@@ -27,7 +27,7 @@
     if (!sec) return;
     const grid = sec.querySelector('div[style*="grid"]');
     if (!grid) return;
-    fetch(SHEET, { cache: 'no-store' }).then(r => r.ok ? r.text() : Promise.reject()).then(text => {
+    fetch('https://sanjitong.com/reviews.csv', { cache: 'no-store' }).then(r => r.ok ? r.text() : Promise.reject()).catch(() => fetch(SHEET, { cache: 'no-store' }).then(r => r.ok ? r.text() : Promise.reject())).then(text => {
       const rows = csv(text); const head = rows.shift() || []; const col = n => head.indexOf(n);
       const items = rows.filter(r => (r[col('홈페이지 게시')] || '').trim() === '예' && (r[col('내용')] || '').trim())
         .sort((a, b) => {
