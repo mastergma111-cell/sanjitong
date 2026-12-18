@@ -265,6 +265,51 @@ section{padding-block:90px}.head{gap:15px;margin-bottom:35px}.eyebrow{font-size:
   dialog.addEventListener('close', () => opener?.focus());
 })();
 </script>
+<script>
+/* 구매후기 자동 연결: 공개 시트(산지통_구매후기)에서 '홈페이지 게시=예' 행을 읽어 카드로 그림. 실패 시 위 고정 카드 유지 */
+(() => {
+  const SHEET = 'https://docs.google.com/spreadsheets/d/1v2GbFYPBpgZvzk8N7HLH2DmUz5sBvR6rPDVUjg0Ji6o/gviz/tq?tqx=out:csv&gid=212928976';
+  const list = document.querySelector('#reviews .reviews-list');
+  if (!list || !window.fetch) return;
+  function parse(text) {
+    const rows = []; let row = [], cell = '', q = false;
+    for (let i = 0; i < text.length; i++) {
+      const c = text[i];
+      if (q) { if (c === '"') { if (text[i + 1] === '"') { cell += '"'; i++; } else q = false; } else cell += c; }
+      else if (c === '"') q = true;
+      else if (c === ',') { row.push(cell); cell = ''; }
+      else if (c === '\n') { row.push(cell); rows.push(row); row = []; cell = ''; }
+      else if (c !== '\r') cell += c;
+    }
+    if (cell || row.length) { row.push(cell); rows.push(row); }
+    return rows;
+  }
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const safeUrl = u => /^https:\/\//.test(u) ? u : '';
+  fetch(SHEET, { cache: 'no-store' }).then(r => r.ok ? r.text() : Promise.reject()).then(text => {
+    const rows = parse(text); const head = rows.shift() || [];
+    const col = name => head.indexOf(name);
+    const items = rows.filter(r => (r[col('홈페이지 게시')] || '').trim() === '예' && (r[col('내용')] || '').trim())
+      .sort((a, b) => {
+        const pa = [6, 7, 8].some(i => a[i]) ? 1 : 0, pb = [6, 7, 8].some(i => b[i]) ? 1 : 0;
+        return pb - pa || String(b[0]).localeCompare(String(a[0]));
+      }).slice(0, 9);
+    if (!items.length) return;
+    list.innerHTML = items.map((r, n) => {
+      const star = parseFloat(r[col('별점')]) || 5, shop = r[col('판매처')] || '', name = r[col('상품')] || '';
+      const pics = ['사진1', '사진2', '사진3'].map(k => safeUrl(r[col(k)] || '')).filter(Boolean);
+      const buy = safeUrl(r[col('구매 링크')] || '') || 'https://sanjitong.cafe24.com/';
+      const label = /장어/.test(name) ? '장어 구매하기' : /가리비/.test(name) ? '홍가리비 구매하기' : /굴/.test(name) ? '생굴 구매하기' : '구매하기';
+      const photos = pics.length ? '<div class="review-photos">' + pics.map((p, k) =>
+        '<button class="review-photo" type="button" aria-label="후기 ' + (n + 1) + ' 사진 ' + (k + 1) + ' 확대"><img loading="lazy" referrerpolicy="no-referrer" src="' + esc(p) + '" alt="후기 ' + (n + 1) + ' 사진 ' + (k + 1) + '"></button>').join('') + '</div>' : '';
+      return '<li class="review-card"><div class="review-meta"><strong>' + esc(name) + '</strong><span aria-label="' + esc(shop) + ' 구매 후기, 별점 ' + star + '점">' + esc(shop) + ' · ★ ' + star.toFixed(1) + '</span></div>' +
+        '<p>' + esc(r[col('내용')]) + '</p>' + photos + '<a class="btn dark" href="' + esc(buy) + '">' + label + '</a></li>';
+    }).join('');
+    const t = document.getElementById('reviews-title');
+    if (t) t.textContent = '구매 후기';
+  }).catch(() => {});
+})();
+</script>
 
 <!--TODAY:START-->
 <section class="today" id="today"><div class="in">
