@@ -46,7 +46,7 @@ nav .links a{text-decoration:none;opacity:.9}
 <div class="notice">연말 굴 시세 인상이 예상됩니다 — 연말 물량은 미리 확보하세요</div>
 <div class="cta"><a class="btn solid" href="#quote">견적 요청하기</a><a class="btn" href="#terms">거래 조건 보기</a></div>
 </div>
-<img class="heroimg" src="wholesale-oyster.jpg" alt="통영 작업장에서 막 깐 생굴">
+<div><img class="heroimg" src="wholesale-oyster.jpg" alt="통영 작업장에서 막 깐 생굴"></div>
 </div></header>
 
 <style>
@@ -312,6 +312,40 @@ document.getElementById('copy').addEventListener('click',async()=>{
  try{await navigator.clipboard.writeText(document.getElementById('txt').textContent);m.textContent='복사했어요. 문자·카톡 또는 lj@sanjitong.com 으로 보내 주세요.'}catch(e){m.textContent='복사가 막혀 있어요. 위 내용을 길게 눌러 직접 복사해 주세요.'}
 });
 }
+</script>
+<script>
+/* SANJITONG-WHOLESALE-AUTOPHOTO: 대문(index.html) '산지 소식'의 최신 사진으로 대표사진·품목 사진을 자동 교체 */
+(function(){
+var NAMES={oyster:'생굴 (깐굴)',eel:'손질 바다장어',scallop:'홍가리비',halfshell:'하프셀 굴',shelloyster:'석화 (각굴)'};
+var BASE={'생굴 (깐굴)':'2026-12-23','손질 바다장어':'2026-12-23','홍가리비':'2026-12-23','하프셀 굴':'2026-12-11'};
+var md=function(d){var p=String(d||'').split('-');return p.length==3?(+p[1])+'월 '+(+p[2])+'일':''};
+var tag=function(t){var s=document.createElement('p');s.className='small sjt-date';s.style.margin='8px 0 0';s.textContent=t;return s};
+function cards(){var o={};document.querySelectorAll('#photoList .pcard').forEach(function(c){var h=c.querySelector('h3');if(h)o[h.textContent.trim()]=c});return o}
+function mark(card,d){var old=card.querySelector('.sjt-date');if(old)old.remove();var h=card.querySelector('h3');if(h&&d)h.insertAdjacentElement('afterend',tag(md(d)+' 통영 작업장 촬영'))}
+function run(){
+ var cs=cards();
+ Object.keys(BASE).forEach(function(n){if(cs[n]&&cs[n].querySelector('.thumbs'))mark(cs[n],BASE[n])});
+ fetch('/?_='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){
+  var doc=new DOMParser().parseFromString(t,'text/html');
+  var sec=doc.querySelector('#today');if(!sec)return;
+  var tm=sec.querySelector('time[datetime]');var d=tm?tm.getAttribute('datetime'):'';
+  if(!/^\d{4}-\d{2}-\d{2}$/.test(d))return;
+  var by={},order=[];
+  sec.querySelectorAll('figure[data-product]').forEach(function(f){var k=f.getAttribute('data-product'),im=f.querySelector('img');if(!im||!NAMES[k])return;var s=im.getAttribute('src');if(!/^arrival-\d{8}/.test(s))return;(by[k]=by[k]||[]).push({src:s,alt:im.getAttribute('alt')||NAMES[k]});order.push(k)});
+  if(!order.length)return;
+  Object.keys(by).forEach(function(k){
+   var c=cs[NAMES[k]];if(!c)return;var n=NAMES[k];
+   var box=c.querySelector('.thumbs');if(!box){box=document.createElement('div');box.className='thumbs';c.querySelector('h3').insertAdjacentElement('afterend',box)}
+   box.innerHTML=by[k].slice(0,4).map(function(p){return '<a class="th" href="'+p.src+'" download><img src="'+p.src+'" alt="'+p.alt.replace(/"/g,'&quot;')+'" loading="lazy"><span>원본 받기</span></a>'}).join('');
+   mark(c,d);
+  });
+  var hk=by.oyster?'oyster':order[0],hp=by[hk][0],hero=document.querySelector('.heroimg');
+  if(hero){hero.src=hp.src;hero.alt=hp.alt;var cap=document.querySelector('.sjt-herocap');if(!cap){cap=document.createElement('p');cap.className='sjt-herocap';cap.style.cssText='margin:8px 0 0;font-size:14px;color:inherit;opacity:.85;text-align:center';hero.insertAdjacentElement('afterend',cap)}cap.textContent=md(d)+' 통영 작업장 촬영 · '+NAMES[hk];}
+  var h2=document.querySelector('#photos h2');if(h2&&!h2.querySelector('.sjt-h2d')){var s=document.createElement('span');s.className='sjt-h2d';s.style.cssText='font-size:15px;font-weight:500;color:var(--muted);margin-left:10px';s.textContent='최근 촬영 '+md(d);h2.appendChild(s)}
+ }).catch(function(){});
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
+})();
 </script>
 </body>
 </html>
