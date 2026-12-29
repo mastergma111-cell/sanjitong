@@ -1,0 +1,17 @@
+// 가야금풍 배경음, 통통배 엔진, 효과음을 모두 실시간으로 합성한다
+let ac,mg,eng,engG,beat=0,nextT=0,nb;const strings={};
+export const A={muted:false,fever:false,on:false,speed:0};try{A.muted=localStorage.sjtMute=='1'}catch(e){}
+export const PEN=[196,220,261.63,293.66,329.63,392,440,523.25,587.33,659.25,784,880,1046.5];
+export function wake(){if(ac){ac.resume();return}try{ac=new(window.AudioContext||window.webkitAudioContext)();mg=ac.createGain();mg.gain.value=A.muted?0:.5;const k=ac.createDynamicsCompressor();mg.connect(k);k.connect(ac.destination);
+  const n=ac.sampleRate*2,b=ac.createBuffer(1,n,ac.sampleRate),d=b.getChannelData(0);let l=0;for(let i=0;i<n;i++){l=(l+.02*(Math.random()*2-1))/1.02;d[i]=l*3.2}const s=ac.createBufferSource();s.buffer=b;s.loop=true;const f=ac.createBiquadFilter();f.type='lowpass';f.frequency.value=700;const g=ac.createGain();g.gain.value=.16;s.connect(f);f.connect(g);g.connect(mg);s.start();engG=g;nextT=ac.currentTime+.1}catch(e){ac=null}}
+export const suspend=()=>ac?.suspend(),resume=()=>ac?.resume();
+export function mute(){A.muted=!A.muted;wake();if(mg)mg.gain.value=A.muted?0:.5;try{localStorage.sjtMute=A.muted?1:0}catch(e){}}
+export function pluck(i,d=0,v=.3){if(!ac||A.muted)return;const f=typeof i=='number'&&i<20?PEN[Math.max(0,Math.min(12,i))]:i,key=f|0;if(!strings[key]){const sr=ac.sampleRate,n=sr*1.2|0,b=ac.createBuffer(1,n,sr),a=b.getChannelData(0),p=Math.round(sr/f);for(let q=0;q<p;q++)a[q]=Math.random()*2-1;for(let q=p;q<n;q++)a[q]=a[q-p]*.52+(a[q-p-1]||0)*.476;strings[key]=b}const s=ac.createBufferSource(),g=ac.createGain();s.buffer=strings[key];g.gain.value=v;s.connect(g);g.connect(mg);s.start(d>1e3?d:Math.max(0,ac.currentTime+d))}
+export function tone(f0,f1,d,v=.2,type='sine',at=0){if(!ac||A.muted)return;const o=ac.createOscillator(),g=ac.createGain(),n=ac.currentTime+at;o.type=type;o.frequency.setValueAtTime(f0,n);o.frequency.exponentialRampToValueAtTime(f1,n+d);g.gain.setValueAtTime(v,n);g.gain.exponentialRampToValueAtTime(.001,n+d);o.connect(g);g.connect(mg);o.start(n);o.stop(n+d)}
+export function hiss(d,v,f0,f1){if(!ac||A.muted)return;if(!nb){nb=ac.createBuffer(1,ac.sampleRate,ac.sampleRate);const a=nb.getChannelData(0);for(let i=0;i<a.length;i++)a[i]=Math.random()*2-1}const s=ac.createBufferSource(),q=ac.createBiquadFilter(),g=ac.createGain(),n=ac.currentTime;s.buffer=nb;s.loop=true;q.type='bandpass';q.frequency.setValueAtTime(f0,n);q.frequency.exponentialRampToValueAtTime(f1,n+d);g.gain.setValueAtTime(v,n);g.gain.exponentialRampToValueAtTime(.001,n+d);s.connect(q);q.connect(g);g.connect(mg);s.start(n);s.stop(n+d)}
+export const horn=()=>{tone(233,231,.5,.2,'sawtooth');tone(294,291,.5,.16,'sawtooth');tone(233,231,.9,.2,'sawtooth',.6);tone(294,291,.9,.16,'sawtooth',.6)};
+const TUNE=[4,-1,5,4,-1,2,3,-1,2,1,-1,-1, 2,-1,3,4,-1,5,7,-1,6,5,-1,-1, 7,-1,8,7,-1,5,6,-1,5,4,-1,2, 3,-1,4,2,-1,1,2,-1,-1,0,-1,-1];
+setInterval(()=>{if(!ac||A.muted||!A.on)return;if(engG)engG.gain.value=.12+A.speed*.02;const st=A.fever?.125:.165;if(nextT<ac.currentTime)nextT=ac.currentTime+.05;while(nextT<ac.currentTime+.25){const i=beat%48,n=TUNE[i],bar=beat/48|0,at=nextT-ac.currentTime;
+  if(n>=0&&(bar%4!=3||i%2==0))pluck(n+(A.fever?5:bar%2&&i>23?3:0),at,.17);if(i%6==0)pluck(PEN[[0,2,1,0][i/12|0]]/2,at,.22);if(i%12==0)tone(92,52,.16,.3,'sine',at);if(i%12==5||i%12==9)tone(210,150,.06,.08,'triangle',at);
+  if(i%2==0&&A.speed>1)tone(74,48,.07,.10+Math.min(.12,A.speed*.007),'square',at);beat++;nextT+=st}},90);
+export const buzz=p=>{try{navigator.vibrate?.(p)}catch(e){}};
