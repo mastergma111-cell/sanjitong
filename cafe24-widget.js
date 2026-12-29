@@ -86,5 +86,20 @@
         '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(45%,180px),1fr));gap:12px">' + items + '</div>';
     }).catch(() => {});
   }
-  onReady(() => { reviews(); promos(); today(); });
+  // 게임 입구: 판매 채널 줄 아래에 표시. 빼려면 맨 아래 games() 호출만 지우면 됨
+  function games() {
+    if (document.getElementById('sanjitong-games')) return;
+    const at = document.querySelector('nav[aria-label="산지통 판매 채널"]') || document.getElementById('sanjitong-promo-banners');
+    if (!at) return;
+    const pic = (n, z) => '<img src="' + BASE + 'game/img/' + n + '.webp" alt="" width="58" height="58" style="width:58px;height:58px;object-fit:contain;margin:0 -5px;position:relative;z-index:' + z + '">';
+    const sec = document.createElement('section');
+    sec.id = 'sanjitong-games'; sec.setAttribute('aria-label', '산지통 게임');
+    sec.style.cssText = 'width:92%;max-width:1230px;margin:24px auto 0;';
+    sec.innerHTML = '<a href="' + BASE + 'games?utm_source=cafe24&amp;utm_medium=banner&amp;utm_campaign=games" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 20px;padding:18px 20px;background:#1d5b74;border-radius:14px;color:#fff;text-decoration:none;word-break:keep-all">' +
+      '<span style="display:flex;align-items:center;flex:none;padding:0 5px">' + pic('m_oyster1', 1) + pic('m_scallop1', 2) + pic('m_eel1', 3) + pic('m_crab1', 2) + '</span>' +
+      '<span style="flex:1 1 190px"><strong style="display:block;font-size:19px;line-height:1.4;color:#fff">산지통 게임 한 판 하고 가세요</strong><span style="font-size:14px;line-height:1.5;color:#fff">퍼즐부터 상자 쌓기까지 4가지, 설치 없이 무료</span></span>' +
+      '<span style="flex:0 1 auto;padding:12px 22px;background:#e2552b;border-radius:10px;font-weight:700;font-size:16px;color:#fff">게임하기</span></a>';
+    at.parentNode.insertBefore(sec, at.nextSibling);
+  }
+  onReady(() => { reviews(); promos(); today(); games(); });
 })();
