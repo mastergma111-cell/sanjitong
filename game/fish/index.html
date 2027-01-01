@@ -1,0 +1,118 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="canonical" href="https://sanjitong.com/game/fish/"><link rel="icon" href="/favicon.png"><meta name="description" content="같은 무늬 물고기 4마리씩 모으는 산지통 무료 퍼즐. 오늘의 도전에 참여하세요."><title>물고기 이사 · 산지통</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(#0969a4,#073e78 52%,#061e49);color:white;font: bold 15px system-ui,sans-serif;text-align:center;min-height:100svh;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;background:repeating-linear-gradient(112deg,#afffff12 0 4%,transparent 5% 13%,#afffff0b 14% 16%,transparent 17% 24%);mask-image:linear-gradient(black,transparent 78%);pointer-events:none}
+main{width:min(100%,520px);margin:auto;padding:16px 16px 22px;position:relative}
+button,a{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation;text-decoration:none}button{border:0;background:#0a3668;border-radius:16px;padding:12px;box-shadow:0 4px #062550,inset 0 1px 1px #fff5}button:active{transform:translateY(3px)}button:disabled{opacity:.45}
+nav,footer,.stats{display:flex;align-items:center;justify-content:space-between;gap:8px}nav a{letter-spacing:-1px;font-size:19px}nav button{font-size:13px;padding:9px 13px}nav button:first-of-type{margin-left:auto}
+h1{font-size:clamp(34px,6svh,49px);font-weight:1000;letter-spacing:-3px;margin:15px 0;text-shadow:0 4px #05417b,0 6px #052d59}em{font-style:normal;color:#ffe36a}
+.stats{background:#042e6088;border-radius:20px;padding:12px 17px;font-size:14px}.stats span{color:#a9e7ff}#bar{display:flex;gap:5px;flex:1}#bar i{height:9px;flex:1;border-radius:8px;background:#072850}#bar .on{background:#6bffca;box-shadow:0 0 10px #42ffaf}
+#msg{color:#fff5bf;margin:15px 0 4px;font-size:14px;min-height:22px}
+#board{display:flex;justify-content:center;align-content:center;flex-wrap:wrap;gap:34px 3%;min-height:44svh;padding:32px 0 20px}
+.tank{position:relative;display:flex;flex-direction:column-reverse;align-items:center;justify-content:flex-start;width:var(--w);height:min(25svh,215px);border:3px solid #a0ecff;border-top:0;border-radius:7px 7px 28px 28px;padding:3px 0 6px;background:linear-gradient(90deg,#c4ffff55,transparent 16% 80%,#99ebff66),linear-gradient(#00b7e177,#0d70ba99);box-shadow:inset 0 -7px #b2faff44,0 7px #001e4a66;transition:.18s}
+.tank:before{content:"";position:absolute;top:-6px;left:-8%;width:116%;height:10px;border-radius:10px;background:linear-gradient(white,#6dd3ff);box-shadow:0 3px #015d94}
+.tank:empty:after{content:"+";position:absolute;top:40%;color:#97dfff;font-size:26px}
+.tank svg{width:99%;height:25%;overflow:visible;transition:.18s;filter:drop-shadow(0 3px 1px #00285866)}
+.pick,.target{border-color:#ffe772;box-shadow:0 0 16px #ffea6788}.pick svg:last-child{transform:translateY(-55%) scale(1.1)}.target:before,.pick:before{background:#ffe772}.done{background:#00d5a454;border-color:#78ffdc}.done:after{content:"✓";position:absolute;bottom:-15px;border-radius:50%;background:#7fffd7;color:#043957;width:26px;line-height:26px}
+footer button{flex:1;font-size:14px;padding:13px 2px}.gold{background:linear-gradient(#ffec86,#ffbc36);box-shadow:0 4px #be6319,inset 0 2px #fff7b3;color:#562d09}
+small{display:block;margin:22px auto;color:#9ac6e3}
+dialog{background:#f2fcff;color:#063667;border:0;border-radius:26px;width:min(90%,370px);padding:24px;box-shadow:0 10px #0c86b1}dialog::backdrop{background:#021432aa;backdrop-filter:blur(5px)}dialog button{color:white;margin:6px}dialog a{display:block;margin-top:20px;font-size:13px}p{line-height:1.7;white-space:pre-line;font-size:14px}
+.bubble{position:fixed;bottom:-30px;border-radius:100%;border:1px solid #b4f8ff66;box-shadow:inset 2px 2px #ffffff42;animation:rise linear infinite;pointer-events:none}@keyframes rise{to{transform:translate(24px,-110vh)}}
+@media(max-height:720px){main{padding-top:8px}h1{margin:7px 0}.tank{height:22svh}#msg{margin:9px 0 0}#board{gap:29px 3%}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media(max-width:360px){nav a{font-size:16px}nav button{padding:10px}#msg{font-size:12px}}button{min-height:44px}main{padding-bottom:max(22px,env(safe-area-inset-bottom))}</style>
+<svg style="position:fixed;bottom:0;left:0;width:100%;height:22svh;pointer-events:none" viewBox="0 0 500 200" preserveAspectRatio="none"><defs><g id="reef" fill="none" stroke-linecap="round"><path stroke="#087893" stroke-width="12" d="M28 190Q60 120 28 64M42 136Q3 127 7 95M44 105Q72 100 70 78"/><path stroke="#17659b" stroke-width="9" d="M100 180Q83 121 115 112M95 139Q73 132 76 116"/></g></defs><use href="#reef"/><use href="#reef" transform="translate(500 20) scale(-1 1)"/><path d="M0 136Q156 220 500 147V200H0" fill="#08285a"/><path d="M0 168Q280 208 500 162V200H0" fill="#031c42"/></svg><main><nav><a href="/games">‹ 게임 목록</a><button id="mode"></button><button id="help">도움말</button></nav>
+<h1>물고기 <em>이사</em></h1>
+<div class="stats"><b id="level"></b><div id="bar"></div><span id="count"></span></div>
+<div id="msg" role="status"></div><div id="board"></div>
+<footer><button id="undo">↶ 무르기</button><button id="reset">⟳ 처음부터</button><button id="hint" class="gold">✦ 길잡이</button></footer>
+<small id="record"></small></main><dialog id="box"></dialog>
+<script>
+const $=id=>document.getElementById(id),last=a=>a.at(-1),copy=a=>a.map(x=>x.slice()),key=JSON.stringify
+const colors=['#ff7c34','#5ce595','#ff62a1','#ffd032','#ac8bff','#46dbff'],names=['주황 줄무늬','초록 점박이','분홍 하트','노랑 별','보라 세줄','하늘 다이아']
+function fish(i){
+let mark=['<path d="M41 10Q30 26 42 42M55 9Q46 25 56 44" fill="none" stroke="white" stroke-width="7"/>','<circle cx="40" cy="19" r="5"/><circle cx="50" cy="29" r="5"/><circle cx="36" cy="31" r="3"/>','<path d="M44 36Q22 19 37 17Q42 16 44 21Q51 11 56 21Q58 25 44 36"/>','<path d="M44 13L48 22L59 22L51 29L53 39L44 33L35 39L37 29L29 22L40 22Z"/>','<path stroke="white" stroke-width="5" d="M34 17v18M43 13v26M52 17v18"/>','<path d="M44 11L57 26L44 40L31 26Z"/>'][i]
+return '<svg viewBox="0 0 92 52" aria-hidden="true"><g fill="'+colors[i]+'" stroke="#102d55" stroke-width="2.5" stroke-linejoin="round"><path d="M31 25Q-4 -6 7 26Q-4 57 31 29M41 14Q43 -5 63 10L61 16"/><path d="M23 26C34 0 83 0 87 26C85 53 34 51 23 26Z"/></g><path fill="#fff7" d="M28 30Q60 47 83 30Q67 57 28 30"/><g fill="white">'+mark+'</g><circle fill="#112c4c" cx="69" cy="22" r="5.8"/><circle fill="white" cx="71" cy="20" r="2"/><ellipse cx="64" cy="30" rx="5" ry="2.4" fill="#ed4777"/><path d="M74 30q4 5 8 -1" stroke="#122d49" fill="none" stroke-width="2" stroke-linecap="round"/></svg>'}
+function full(a){return a.length===4&&a.every(v=>v===a[0])}
+function legal(a,i,j){return i!==j&&a[i].length>0&&!full(a[i])&&a[j].length<4&&(!a[j].length||last(a[j])===last(a[i]))}
+function move(a,i,j){a[j].push(a[i].pop())}
+function make(n,seed){
+let rnd=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296)
+let best=-1,res
+for(let t=0;t<32;t++){
+let a=Array.from({length:n+2},(_,i)=>i<n?Array(4).fill(i):[]),route=new Map()
+for(let k=0;k<10*n;k++){
+let opts=[]
+a.forEach((x,i)=>{if(x.length&&(x.length===1||last(x)===x.at(-2)))a.forEach((y,j)=>{if(i!==j&&y.length<4&&last(x)!==last(y)&&!(x.length===1&&!y.length))opts.push([i,j])})})
+if(!opts.length)break
+let [i,j]=opts[Math.floor(rnd()*opts.length)]
+move(a,i,j)
+if(!route.has(key(a)))route.set(key(a),[j,i])
+let score=a.reduce((s,x)=>s+x.filter((v,l)=>l&&x[l-1]!==v).length,0)
+if(score>best&&!a.some(full)){best=score;res=[copy(a),new Map(route)]}
+}}
+return res}
+const today=()=>new Date(Date.now()+32400000).toISOString().slice(0,10);let day=today(),daily=false,lv=1,a,route,h,sel,original,saved={}
+try{saved=JSON.parse(localStorage.getItem('sjFish2'))||{};lv=saved.lv||1}catch{}
+function save(){try{localStorage.setItem('sjFish2',key(saved))}catch{}}
+function id(){return daily?day:'L'+lv}
+function start(){
+if(daily)day=today()
+if(!daily&&lv===1){original=[[0,0,0,1],[1,1,1,2],[2,2,2,0],[]];route=new Map();let x=copy(original);for(let m of [[0,3],[2,0],[1,2],[3,1]]){route.set(key(x),m);move(x,...m)}}
+else [original,route]=make(daily?5:Math.min(6,3+Math.floor((lv-2)/3)),daily?Number(day.replaceAll('-','')):lv*2137)
+a=copy(original);h=[];sel=-1
+let s=saved[id()];if(s?.a){a=s.a;h=s.h}
+draw()
+}
+function draw(note){
+let done=a.filter(full).length,n=a.reduce((s,x)=>s+x.length,0)/4
+$('mode').textContent=daily?'단계로 돌아가기':'오늘의 도전'
+$('level').textContent=daily?'오늘의 도전':'단계 '+lv
+$('count').textContent=h.length+'회 이동'
+$('bar').innerHTML=Array.from({length:n},(_,i)=>'<i class="'+(i<done?'on':'')+'"></i>').join('')
+$('msg').textContent=note||(sel>=0?'노란 테두리 수조로 옮겨 주세요':h.length?'같은 무늬 4마리씩 모아 주세요':'맨 위 물고기를 옮겨 같은 무늬 4마리씩 모아요')
+$('undo').disabled=!h.length
+$('board').style.setProperty('--w',a.length===4?'21%':a.length<=6?'26%':'21%')
+$('board').innerHTML=a.map((x,i)=>'<button aria-label="'+(i+1)+'번 수조, 위부터 '+(x.slice().reverse().map(v=>names[v]).join(', ')||'비어 있음')+'" class="tank '+(full(x)?'done':i===sel?'pick':sel>=0&&legal(a,sel,i)?'target':'')+'">'+x.map(fish).join('')+'</button>').join('')
+Array.from($('board').children).forEach((b,i)=>b.onclick=()=>tap(i))
+$('record').textContent=(daily?day+' · 통영 바다':'통영 바다 · '+(lv-1)+'단계 완료')+'  /  '+(saved[id()]?.best?'최고 기록 '+saved[id()].best+'회':'같은 무늬 위 또는 빈 수조로 이동')
+if(done===n){
+let best=Math.min(saved[id()]?.best||Infinity,h.length);saved[id()]={best}
+if(!daily)saved.lv=lv+1
+save()
+let title=daily?'오늘의 도전 성공!':lv+'단계 성공!'
+popup(title,'물고기 '+n*4+'마리가 집을 찾았어요.\n이번 기록 '+h.length+'회  ·  최고 기록 '+best+'회',[[daily?'단계로 돌아가기':'다음 단계',()=>{if(daily)daily=false;else lv++;start()}],['기록 도전',start]],true)
+}else{saved[id()]={best:saved[id()]?.best,a,h};save()}
+}
+function tap(i){
+if(sel===i){sel=-1;draw();return}
+if(sel>=0&&legal(a,sel,i)){
+let from=$('board').children[sel].lastElementChild.getBoundingClientRect()
+h.push(copy(a));move(a,sel,i);sel=-1
+let stuck=!a.some((x,k)=>a.some((y,j)=>legal(a,k,j)))
+draw(stuck?'길이 막혔어요. 무르기나 길잡이를 눌러 보세요':full(a[i])?'멋져요! 한 수조 완성 ✦':undefined)
+let f=$('board').children[i].lastElementChild,r=f.getBoundingClientRect()
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches)f.animate([{transform:'translate('+(from.x-r.x)+'px,'+(from.y-r.y)+'px)'},{transform:'translateY(-24px)'},{transform:'none'}],{duration:310})
+return}
+if(full(a[i]))return draw('이 수조는 완성됐어요!')
+if(!a[i].length)return draw('먼저 물고기를 골라 주세요')
+sel=i;draw(a.some((_,j)=>legal(a,i,j))?undefined:'여기서는 갈 곳이 없어요. 다른 수조를 골라 보세요')
+}
+function popup(title,body,actions,win=false){
+let d=$('box');d.innerHTML='<h2>'+title+'</h2><p>'+body+'</p>'
+d.oncancel=e=>{if(win)e.preventDefault()}
+actions.forEach(([name,fn],i)=>{let b=document.createElement('button');b.className=i?'':'gold';b.textContent=name;b.onclick=()=>{d.close();fn()};d.append(b)})
+if(win)d.insertAdjacentHTML('beforeend','<a href="/">통영 제철 수산물 구경하기 →</a>')
+d.showModal()}
+$('undo').onclick=()=>{if(h.length){a=h.pop();sel=-1;draw()}}
+$('reset').onclick=()=>popup('다시 시작할까요?','이번 판의 이동 기록이 초기화됩니다.',[['다시 시작',()=>{a=copy(original);h=[];sel=-1;draw()}],['계속하기',()=>{}]])
+$('mode').onclick=()=>{daily=!daily;start()}
+$('help').onclick=()=>popup('물고기 이사','① 수조를 누르면 맨 위 한 마리가 선택돼요.\n② 빈 수조나 같은 무늬 위로 옮겨요.\n③ 모두 4마리씩 모으면 성공!\n\n길잡이는 풀이 경로로 돌아갈 수 있어요.\n오늘의 도전은 한국 시간 자정에 바뀝니다.\n진행 기록은 이 브라우저에만 저장돼요.',[['알겠어요',()=>{}]])
+$('hint').onclick=()=>{
+let m=route.get(key(a))
+if(m){sel=m[0];draw((sel+1)+'번에서 '+(m[1]+1)+'번 수조로 옮겨 보세요');$('board').children[m[1]].style.background='#eab73288';return}
+let k=h.length-1;while(k>0&&!route.has(key(h[k])))k--
+popup('풀이 경로로 돌아갈까요?','다른 풀이도 가능해요. 길잡이를 쓰면\n'+(h.length-k)+'수를 되돌리고 다음 수를 알려드려요.',[['돌아가기',()=>{a=h[k];h=h.slice(0,k);$('hint').onclick()}],['직접 풀기',()=>{}]])}
+for(let i=0;i<22;i++){let b=document.createElement('i');b.className='bubble';b.style.cssText='left:'+Math.random()*98+'%;width:'+(5+i%6*4)+'px;aspect-ratio:1;animation-duration:'+(8+i%8)+'s;animation-delay:-'+i+'s';document.body.prepend(b)}
+start()
+</script></html>
